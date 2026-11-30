@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1f130f">
+  <title>Pizzeria Alchimia - Ordina al Tavolo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pizza3d.css">
+  <style>
+    :root {
+      --bg: #1f130f;
+      --bg-2: #2a1a14;
+      --surface: #2f1e17;
+      --surface-2: #3a261d;
+      --line: rgba(236, 138, 60, .16);
+      --line-strong: rgba(236, 138, 60, .45);
+      --orange: #ec8a3c;
+      --orange-2: #f7a659;
+      --orange-dark: #b8601f;
+      --cream: #f4ebdf;
+      --muted: #bfa797;
+      --basil: #4caf50;
+      --danger: #ff7b6b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -5%, rgba(236, 138, 60, .22), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(184, 96, 31, .18), transparent 60%);
+    }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+    header { text-align: center; padding: 34px 0 6px; }
+    .logo { display: inline-flex; flex-direction: column; align-items: center; user-select: none; }
+    .logo-top { color: var(--orange); font-weight: 800; font-size: clamp(1.25rem, 4.5vw, 1.7rem); letter-spacing: .02em; margin-bottom: -2px; }
+    .logo-main { display: flex; align-items: flex-start; gap: 4px; }
+    .logo-tri { width: clamp(52px, 13vw, 76px); height: auto; margin-top: .12em; margin-right: -2px; overflow: visible; }
+    .logo-word { font-weight: 700; font-size: clamp(2.6rem, 11vw, 3.9rem); line-height: 1; color: var(--cream); letter-spacing: .01em; }
+    .logo-ver {
+      align-self: flex-start; margin-left: 6px; margin-top: -4px;
+      width: 2.1em; height: 2.1em; border-radius: 50%; border: 2px solid var(--orange);
+      display: grid; place-items: center; font-size: clamp(.62rem, 2vw, .78rem); font-weight: 700; color: var(--orange);
+    }
+    .logo-sub { color: var(--orange); font-weight: 500; letter-spacing: .2em; font-size: clamp(.72rem, 2.6vw, .95rem); margin-top: 6px; }
+    .header-note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+    .header-note b { color: var(--cream); font-weight: 600; }
+
+    .hero { position: relative; margin: 8px 0 6px; text-align: center; }
+    .hero-kicker { color: var(--orange); font-size: .75rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+    .hero-title { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; margin: 4px 0 6px; }
+    .hero-desc { color: var(--muted); font-size: .95rem; max-width: 420px; margin: 0 auto 18px; }
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn-primary { background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #2a1408; box-shadow: 0 6px 18px rgba(236, 138, 60, .35), inset 0 1px 0 rgba(255, 255, 255, .35); }
+    .btn-primary:hover { box-shadow: 0 8px 26px rgba(236, 138, 60, .5), inset 0 1px 0 rgba(255, 255, 255, .35); }
+    .btn-ghost { border: 1px solid var(--line-strong); color: var(--cream); background: rgba(255, 255, 255, .02); }
+    .btn-ghost:hover { background: rgba(236, 138, 60, .08); }
+
+
+    .cat-nav {
+      position: sticky; top: 0; z-index: 50; margin: 28px -16px 8px; padding: 10px 16px;
+      background: rgba(31, 19, 15, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-nav a {
+      flex: 0 0 auto; text-decoration: none; color: var(--muted); font-size: .85rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); transition: all .2s;
+    }
+    .cat-nav a.active { color: #2a1408; background: var(--orange); border-color: var(--orange); font-weight: 600; }
+
+    .menu-section { padding-top: 22px; }
+    .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .section-head h2 { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.6rem; color: var(--cream); white-space: nowrap; }
+    .section-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); align-self: center; }
+    .section-head .count { color: var(--orange); font-size: .8rem; font-weight: 600; }
+
+    .card {
+      position: relative; display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    @media (hover: hover) {
+      .card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+      .card:hover .pz-photo > * { transform: rotate(35deg) scale(1.05); }
+    }
+    .card.in-cart { border-color: rgba(236, 138, 60, .6); }
+
+    .pz-photo {
+      position: relative; flex: 0 0 auto; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; cursor: zoom-in;
+      background: radial-gradient(circle at 35% 30%, #4a3024, #1a0f0b);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .45), 0 0 0 3px rgba(236, 138, 60, .18);
+    }
+    .pz-photo > * { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+    .pz-photo svg { padding: 3px; }
+    .pz-photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 42%); }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 3px; }
+    .num { font-size: .7rem; font-weight: 700; color: var(--orange); background: rgba(236, 138, 60, .12); padding: 2px 7px; border-radius: 6px; letter-spacing: .04em; }
+    .card h3 { font-size: 1.05rem; font-weight: 600; color: var(--cream); }
+    .tag { font-size: .66rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+    .tag.firma { color: var(--orange-2); }
+    .tag.hot { color: #ff8a6b; }
+    .tag.free { color: #8fd18f; }
+    .card p { font-size: .84rem; color: var(--muted); }
+
+    .card-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; }
+    .price { font-weight: 700; font-size: 1.05rem; color: var(--cream); white-space: nowrap; }
+    .price small { font-weight: 500; color: var(--orange); margin-right: 2px; }
+    .add {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #2a1408; font-weight: 600; font-size: .85rem;
+      box-shadow: 0 4px 12px rgba(236, 138, 60, .3), inset 0 1px 0 rgba(255,255,255,.35);
+      transition: transform .12s, box-shadow .2s;
+    }
+    .add:hover { box-shadow: 0 6px 18px rgba(236, 138, 60, .5), inset 0 1px 0 rgba(255,255,255,.35); }
+    .add:active { transform: scale(.92); }
+    .add .plus { font-size: 1.15rem; line-height: 1; font-weight: 700; }
+    .qty-badge {
+      position: absolute; top: -8px; left: 70px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px;
+      background: var(--orange); color: #2a1408; font-size: .78rem; font-weight: 700; display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,.4); transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1);
+    }
+    .card.in-cart .qty-badge { transform: scale(1); }
+
+    .fx-rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+    .fx-rv.fx-in { opacity: 1; transform: none; }
+
+    .cart-box {
+      margin-top: 34px; padding: 22px 18px; border-radius: 24px;
+      background: linear-gradient(170deg, var(--surface-2), var(--bg-2));
+      border: 1px solid var(--line-strong); box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+      transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+    }
+    .cart-box.fx-bump { transform: scale(1.01); }
+    .cart-box > h2 { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.6rem; margin-bottom: 14px; }
+
+    .cart-empty { color: var(--muted); font-size: .9rem; text-align: center; padding: 18px; border: 1px dashed var(--line-strong); border-radius: 14px; }
+    .cart-list { list-style: none; }
+    .cart-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .cart-row .name { flex: 1; min-width: 0; font-size: .92rem; }
+    .cart-row .name small { display: block; color: var(--muted); font-size: .75rem; }
+    .stepper { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+    .stepper button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; font-weight: 600; color: var(--orange); }
+    .stepper button:hover { background: rgba(236, 138, 60, .12); }
+    .stepper span { min-width: 22px; text-align: center; font-weight: 600; font-size: .9rem; }
+    .cart-row .line-tot { width: 70px; text-align: right; font-weight: 600; font-size: .92rem; }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; font-size: 1.05rem; }
+    .cart-total strong { font-size: 1.5rem; color: var(--orange-2); }
+
+    .form-group { margin-top: 22px; }
+    .form-label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+    .form-label .req { color: var(--danger); }
+
+    .choice-list { display: grid; gap: 8px; }
+    .choice { position: relative; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice .dot { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; transition: border-color .2s; }
+    .choice .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); transform: scale(0); transition: transform .2s cubic-bezier(.3, 1.7, .5, 1); }
+    .choice:has(input:checked) { border-color: var(--orange); background: rgba(236, 138, 60, .08); }
+    .choice:has(input:checked) .dot { border-color: var(--orange); }
+    .choice:has(input:checked) .dot::after { transform: scale(1); }
+    .choice-title { font-weight: 600; font-size: .93rem; }
+    .choice-desc { font-size: .8rem; color: var(--muted); }
+
+    .tables { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .table-chip { position: relative; }
+    .table-chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .table-chip > span {
+      display: grid; place-items: center; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg);
+      font-weight: 700; font-size: 1.15rem; line-height: 1.2; text-align: center; cursor: pointer; transition: all .2s;
+    }
+    .table-chip span small { display: block; font-size: .6rem; font-weight: 500; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; line-height: 1; margin-bottom: -8px; }
+    .table-chip input:checked + span { background: var(--orange); color: #2a1408; border-color: var(--orange); box-shadow: 0 6px 16px rgba(236, 138, 60, .35); }
+    .table-chip input:checked + span small { color: #5a3010; }
+    .shake { animation: shake .45s; }
+    @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+    .field { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font: inherit; font-size: 1rem; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+    .field::placeholder { color: #a8917f; }
+    .field:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(236, 138, 60, .2); }
+
+    .btn-invia {
+      width: 100%; margin-top: 24px; padding: 17px; border-radius: 16px; font-size: 1.05rem; font-weight: 700; letter-spacing: .04em;
+      background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #2a1408;
+      box-shadow: 0 6px 0 var(--orange-dark), 0 14px 26px rgba(0, 0, 0, .4); transition: transform .12s, box-shadow .12s;
+    }
+    .btn-invia:hover { filter: brightness(1.05); }
+    .btn-invia:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--orange-dark), 0 6px 12px rgba(0, 0, 0, .4); }
+    .pay-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 12px; }
+
+    footer { text-align: center; color: #a8917f; font-size: .78rem; padding: 34px 0 10px; }
+
+    #cart-bar {
+      position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60;
+      width: min(728px, calc(100% - 24px)); transform: translate(-50%, 140%);
+      display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 999px;
+      background: rgba(47, 30, 23, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-strong); box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+      transition: transform .45s cubic-bezier(.3, 1.4, .5, 1);
+    }
+    #cart-bar.show { transform: translate(-50%, 0); }
+    #cart-bar .cb-count { background: var(--orange); color: #2a1408; font-weight: 700; min-width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; }
+    #cart-bar .cb-text { flex: 1; font-size: .9rem; }
+    #cart-bar .cb-text b { color: var(--orange-2); }
+    #cart-bar .btn { padding: 10px 18px; }
+    .pop { animation: pop .4s cubic-bezier(.3, 1.8, .5, 1); }
+    @keyframes pop { 40% { transform: scale(1.35); } }
+
+    #pz-lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 8, 5, .8); backdrop-filter: blur(8px); }
+    #pz-lightbox.open { display: flex; animation: fade .25s ease; }
+    @keyframes fade { from { opacity: 0; } }
+    .lb-card { width: min(400px, 100%); text-align: center; padding: 26px 22px 22px; border-radius: 26px; background: linear-gradient(165deg, var(--surface-2), var(--bg)); border: 1px solid var(--line-strong); box-shadow: 0 30px 60px rgba(0,0,0,.6); animation: lb-in .45s cubic-bezier(.2, 1.2, .3, 1); }
+    @keyframes lb-in { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+    .lb-pic { width: min(240px, 66vw); aspect-ratio: 1; margin: 0 auto 18px; border-radius: 50%; overflow: hidden; box-shadow: 0 18px 34px rgba(0,0,0,.6), 0 0 0 4px rgba(236,138,60,.25); animation: turn 20s linear infinite; }
+    .lb-pic > * { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    .lb-card h3 { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 1.5rem; font-weight: 600; }
+    .lb-card p { color: var(--muted); font-size: .9rem; margin: 6px 0 12px; }
+    .lb-price { font-size: 1.4rem; font-weight: 700; color: var(--orange-2); margin-bottom: 18px; }
+    .lb-actions { display: flex; gap: 10px; }
+    .lb-actions .btn { flex: 1; }
+
+    #toast { position: fixed; left: 50%; top: 18px; z-index: 200; transform: translate(-50%, calc(-100% - 60px)); max-width: calc(100% - 32px);
+      padding: 12px 18px; border-radius: 14px; font-weight: 500; font-size: .92rem; background: var(--surface-2); border: 1px solid var(--line-strong);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5); transition: transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+    #toast.show { transform: translate(-50%, 0); }
+    #toast.ok { border-color: var(--basil); }
+    #toast.err { border-color: var(--danger); }
+    .fx-plus { position: fixed; z-index: 150; pointer-events: none; font-weight: 700; color: var(--orange-2); text-shadow: 0 2px 6px rgba(0,0,0,.7); animation: fx-plus .9s ease-out forwards; }
+    @keyframes fx-plus { 0% { opacity: 0; transform: translate(-50%, 0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60px) scale(1.2); } }
+
+    @media (max-width: 520px) {
+      .card { gap: 12px; padding: 12px; }
+      .pz-photo { width: 66px; height: 66px; }
+      .qty-badge { left: 54px; }
+      .card h3 { font-size: .98rem; }
+      .add .lbl { display: none; }
+      .add { width: 38px; height: 38px; padding: 0; justify-content: center; }
+      .add .plus { font-size: 1.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fx-rv { opacity: 1; transform: none; }
+    }
+
+    /* ================= ACCESSIBILITÀ, ERRORI, CONFERMA ================= */
+    .tavolo-box { margin-top: 22px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--orange); background: rgba(236, 138, 60, .1); font-size: 1rem; }
+    .tavolo-box b { color: var(--orange-2); font-size: 1.15rem; }
+    .tavolo-box.err { border-color: var(--danger); background: rgba(255, 123, 107, .08); }
+    .btn { text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--orange-2); outline-offset: 2px; }
+    .choice:has(input:focus-visible), .table-chip input:focus-visible + span { outline: 3px solid var(--orange-2); outline-offset: 2px; }
+    .add, .time-chip { min-height: 44px; }
+    .field-err { color: var(--danger); font-size: .82rem; margin-top: 6px; }
+    .field-err:empty { display: none; }
+    .closed-note { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--danger); background: rgba(255, 123, 107, .08); font-size: .9rem; margin-bottom: 10px; }
+    .closed-note.info { border-color: var(--line-strong); background: rgba(236, 138, 60, .06); }
+    .closed-note:empty { display: none; }
+    .btn-invia:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .conn-note { text-align: center; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+    .conn-note.ok { color: #8fd18f; }
+    .conn-note.err { color: var(--danger); }
+    #conferma { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 8, 5, .85); }
+    #conferma[hidden] { display: none; }
+    #conferma .lb-card { max-height: calc(100vh - 40px); overflow-y: auto; text-align: left; }
+    .conf-head { text-align: center; margin-bottom: 10px; }
+    .conf-head .ico { font-size: 2.4rem; line-height: 1; }
+    .conf-head h2 { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.6rem; margin-top: 6px; }
+    .conf-num { color: var(--muted); font-size: .9rem; }
+    .conf-num b { color: var(--orange-2); letter-spacing: .04em; }
+    .conf-info { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: .92rem; }
+    .conf-info p + p { margin-top: 4px; }
+    .conf-keep { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 12px; }
+    #conferma .btn { width: 100%; margin-top: 14px; }
+    .add { min-height: 0; }
+    @media (max-width: 520px) { .add { width: 44px; height: 44px; } }
+    @media (max-width: 420px) {
+      #cartSummary .cart-row { flex-wrap: wrap; }
+      #cartSummary .cart-row .name { flex: 1 0 100%; }
+      #cartSummary .cart-row .line-tot { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="logo" role="img" aria-label="Pizzeria Alchimia 3.0 - Elementi in evoluzione">
+        <div class="logo-top">PIZZERIA</div>
+        <div class="logo-main">
+          <svg class="logo-tri" viewBox="0 0 100 92" aria-hidden="true"><polygon points="5,5 95,5 50,86" fill="none" stroke="#ec8a3c" stroke-width="7" stroke-linejoin="miter"/></svg>
+          <span class="logo-word">ALCHIMIA</span>
+          <span class="logo-ver">3.0</span>
+        </div>
+        <div class="logo-sub">Elementi in evoluzione</div>
+      </div>
+      <p class="header-note" id="headerNote">Ordina direttamente dal tuo tavolo</p>
+    </header>
+
+    <section class="hero" aria-label="La nostra Margherita">
+      <div class="pizza-stage" id="pizzaStage">
+        <div class="pizza-glow"></div>
+        <div class="drag-hint" id="dragHint">↔ Trascina per girarla</div>
+      </div>
+      <div class="hero-kicker">La regina della casa</div>
+      <h1 class="hero-title">Margherita</h1>
+      <p class="hero-desc">Pomodoro, fior di latte, basilico fresco e un filo d'olio. Semplice, come vuole la tradizione.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-aggiungi="01 - Margherita">+ Aggiungi · € 5,00</button>
+        <a class="btn btn-ghost" href="#classiche">Sfoglia il menu ↓</a>
+      </div>
+    </section>
+
+    <nav class="cat-nav" id="catNav" aria-label="Categorie"></nav>
+    <main id="menu"></main>
+
+    <section class="cart-box" id="cartBox">
+      <h2>Il tuo ordine</h2>
+      <div id="cartSummary" aria-live="polite"></div>
+
+      <p class="tavolo-box" id="tavoloBox" role="status"></p>
+
+      <div class="form-group">
+        <label class="form-label" for="custName">Nome (opzionale)</label>
+        <input class="field" type="text" id="custName" maxlength="60" placeholder="Es. Mario" autocomplete="given-name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="custNotes">Note per la cucina</label>
+        <textarea class="field" id="custNotes" rows="2" maxlength="300" placeholder="Richieste speciali o intolleranze..."></textarea>
+      </div>
+
+      <button type="button" class="btn-invia" id="btnInviaOrdine">INVIA ORDINE IN CUCINA</button>
+      <p class="pay-note">Il pagamento si effettua in cassa a fine pasto.</p>
+      <p class="conn-note" id="connNote" role="status"></p>
+    </section>
+
+    <footer>Pizzeria Alchimia 3.0 · Elementi in evoluzione</footer>
+  </div>
+
+  <div id="cart-bar" role="region" aria-label="Riepilogo ordine">
+    <span class="cb-count" id="cbCount">0</span>
+    <span class="cb-text" id="cbText"></span>
+    <button class="btn btn-primary" type="button" id="cbGo">Vedi ordine</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="conferma" role="dialog" aria-modal="true" aria-labelledby="confTitle" hidden>
+    <div class="lb-card">
+      <div class="conf-head">
+        <div class="ico" aria-hidden="true">✅</div>
+        <h2 id="confTitle">Ordine ricevuto!</h2>
+        <p class="conf-num">Numero ordine <b id="confNum"></b></p>
+      </div>
+      <ul class="cart-list" id="confList"></ul>
+      <div class="cart-total"><span>Totale</span><strong id="confTot"></strong></div>
+      <div class="conf-info" id="confInfo"></div>
+      <p class="conf-keep">Tieni questa schermata: il numero ordine serve se ci chiami.</p>
+      <button class="btn btn-primary" type="button" id="confClose">Ho capito</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="dati.js"></script>
+  <script>const CHIAVE_CARRELLO = 'alchimia_carrello_tavolo_' + (new URLSearchParams(location.search).get('tavolo') || '0').slice(0, 3); // un carrello per ogni tavolo</script>
+  <script src="comune.js"></script>
+  <script>
+    // ================= TAVOLO: lo decide il QR, il cliente non lo sceglie =================
+    // Il QR apre menu.html?tavolo=3&c=codice: il codice lo controlla il server
+    const parametri = new URLSearchParams(location.search), numTavolo = parametri.get('tavolo') || '', CODICE = parametri.get('c') || '';
+    const TAVOLO = /^\d{1,3}$/.test(numTavolo) && DATI.tavoloValido(Number(numTavolo)) && CODICE ? Number(numTavolo) : null;
+    let ultimoStato = '';
+    if (TAVOLO) {
+      $('tavoloBox').textContent = '🟡 Controllo il tavolo…';
+      if (socket) {
+        const controlla = () => socket.emit('controlla_tavolo', { tavolo: TAVOLO, codice: CODICE }, r => { if (!r || !r.ok) senzaTavolo(); else if (r.aperto) tavoloOk(); else chiusi(r.avviso); });
+        socket.on('connect', controlla);
+        if (socket.connected) controlla();
+        setInterval(() => { if (socket.connected) controlla(); }, 60000); // apre e chiude da solo
+      }
+    } else senzaTavolo();
+
+    function tavoloOk() {
+      if (ultimoStato === 'ok') return;
+      ultimoStato = 'ok';
+      ordiniChiusi = false;
+      $('tavoloBox').className = 'tavolo-box';
+      $('headerNote').innerHTML = `Sei al <b>Tavolo ${TAVOLO}</b> · ordina direttamente da qui`;
+      $('tavoloBox').innerHTML = `🍽️ L'ordine arriva al <b>Tavolo ${TAVOLO}</b>`;
+      aggiornaPulsanteInvio();
+    }
+    function chiusi(avviso) {
+      if (ultimoStato === avviso) return;
+      ultimoStato = avviso;
+      ordiniChiusi = true;
+      testoChiuso = 'ORDINI CHIUSI';
+      $('headerNote').innerHTML = `Sei al <b>Tavolo ${TAVOLO}</b>`;
+      $('tavoloBox').className = 'tavolo-box err';
+      $('tavoloBox').textContent = '🕒 ' + avviso + ' Intanto puoi guardare il menu.';
+      aggiornaPulsanteInvio();
+    }
+    function senzaTavolo() {
+      if (ultimoStato === 'no') return;
+      ultimoStato = 'no';
+      $('headerNote').innerHTML = '<b>Inquadra il QR sul tuo tavolo</b> per ordinare';
+      $('tavoloBox').className = 'tavolo-box err';
+      $('tavoloBox').textContent = '📷 Per ordinare inquadra il QR che trovi sul tuo tavolo. Se non lo vedi, chiedi al personale.';
+      ordiniChiusi = true;
+      testoChiuso = 'INQUADRA IL QR DEL TAVOLO';
+      aggiornaPulsanteInvio();
+    }
+
+    // ================= INVIO =================
+    $('btnInviaOrdine').addEventListener('click', () => {
+      if (!TAVOLO || !carrelloPronto()) return;
+      if (!collegato('oppure chiedi al personale.')) return;
+      inviaOrdine({
+        servizio: 'Tavolo',
+        tavolo: TAVOLO,
+        codice: CODICE,
+        righe: righeCarrello(),
+        cliente: { nome: $('custName').value },
+        note: $('custNotes').value
+      }, (o, avviso) => {
+        $('custName').value = '';
+        $('custNotes').value = '';
+        mostraConferma(o, avviso + `<p>🍽️ <b>Tavolo ${o.tavolo}</b> · inviato alle ${esc(o.ora)}</p><p>Le pizze arrivano al tavolo appena pronte.</p><p>💶 Paghi in cassa a fine pasto.</p>`);
+      });
+    });
+
+    // ================= AVVIO =================
+    caricaCarrello();
+    aggiornaVistaCarrello();
+    aggiornaPulsanteInvio();
+  </script>
+  <script src="foto.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="pizza3d.js"></script>
+</body>
+</html>

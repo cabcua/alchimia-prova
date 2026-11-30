@@ -1,0 +1,12 @@
+{
+  "name": "alchimia-pizzeria",
+  "version": "3.1.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "tavoli": "node codici.js", "password": "node -p \"require('crypto').randomBytes(9).toString('hex')\"" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "16.4.5",
+    "express": "4.22.3",
+    "socket.io": "4.8.4"
+  }
+}

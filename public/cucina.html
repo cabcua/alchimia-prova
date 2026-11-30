@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria Alchimia - Gestione Cucina & Cassa</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --table-color: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text); padding: 15px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #334155; }
+    h1 { color: var(--accent); font-size: 1.8rem; }
+    .status-badge { background: #166534; color: #4ade80; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+
+    .main-container { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 1024px) { .main-container { grid-template-columns: 1fr; } }
+
+    .kitchen-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media (max-width: 600px) { .kitchen-columns { grid-template-columns: 1fr; } }
+
+    .column-title { font-size: 1.2rem; font-weight: bold; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center; }
+    .title-tavoli { background: rgba(59, 130, 246, 0.2); color: var(--table-color); border: 1px solid var(--table-color); }
+    .title-asporto { background: rgba(245, 158, 11, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+
+    .order-card { background: var(--card-bg); border-radius: 10px; padding: 15px; margin-bottom: 15px; border: 1px solid #334155; }
+    .order-card.tavolo-card { border-left: 5px solid var(--table-color); }
+    .order-card.asporto-card { border-left: 5px solid var(--accent); }
+
+    .order-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+    .order-items { list-style: none; margin-bottom: 10px; }
+    .order-items li { font-size: 1rem; padding: 3px 0; border-bottom: 1px dashed #334155; }
+    .order-notes { background: #0f172a; padding: 8px; border-radius: 6px; font-size: 0.85rem; color: #fbbf24; margin-bottom: 10px; }
+
+    .cassa-box { background: var(--card-bg); border-radius: 12px; padding: 20px; border: 2px solid var(--success); position: sticky; top: 15px; height: fit-content; }
+    .cassa-box h2 { color: var(--success); font-size: 1.4rem; margin-bottom: 15px; text-align: center; }
+    
+    .select-tavolo { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 1.1rem; margin-bottom: 15px; font-weight: bold; }
+
+    .conto-summary { background: #0f172a; border-radius: 8px; padding: 15px; min-height: 150px; margin-bottom: 15px; border: 1px solid #334155; }
+    .conto-item { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; border-bottom: 1px dashed #334155; padding-bottom: 4px; }
+    .conto-totale { font-size: 1.3rem; font-weight: bold; color: var(--success); text-align: right; margin-top: 15px; border-top: 2px solid var(--success); padding-top: 10px; }
+
+    .btn-salda { width: 100%; background: var(--success); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+    .btn-salda:hover { opacity: 0.9; }
+    .btn-evadi { background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 5px; }
+
+    .status-badge[data-stato="wait"] { background: #713f12; color: #fde68a; }
+    .status-badge[data-stato="err"] { background: #7f1d1d; color: #fca5a5; }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-suono { background: #334155; color: var(--text); border: none; padding: 8px 14px; border-radius: 20px; font-size: .85rem; font-weight: bold; cursor: pointer; min-height: 40px; }
+    .order-time { font-size: .95rem; color: var(--accent); white-space: nowrap; }
+    .order-id { font-size: .75rem; color: var(--text-muted); margin: -6px 0 8px; }
+    .order-client { background: #0f172a; padding: 8px; border-radius: 6px; font-size: .9rem; margin-bottom: 10px; line-height: 1.6; }
+    .order-client a { color: #93c5fd; }
+    .vuoto { color: var(--text-muted); text-align: center; padding: 10px; }
+    .cassa-label { font-size: 0.9rem; color: var(--text-muted); display: block; margin-bottom: 5px; }
+    .conto-vuoto { color: var(--text-muted); text-align: center; margin-top: 40px; }
+    .conto-titolo { color: var(--table-color); margin-bottom: 10px; }
+    .btn-evadi { min-height: 40px; }
+    button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .accesso { max-width: 360px; margin: 12vh auto; background: var(--card-bg); border: 1px solid #334155; border-radius: 14px; padding: 24px; }
+    .accesso h2 { margin-bottom: 14px; }
+    .accesso label { display: block; margin-bottom: 6px; color: var(--text-muted); }
+    .accesso input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); font-size: 1.1rem; }
+    .accesso button { width: 100%; margin-top: 14px; }
+    .acc-err { color: #fca5a5; min-height: 1.4em; margin-top: 8px; }
+    #banner { position: sticky; top: 10px; z-index: 20; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      background: var(--accent); color: #1c1200; font-size: 1.15rem; font-weight: bold; padding: 14px 18px; border-radius: 12px; margin-bottom: 16px; animation: pulsa 1.2s infinite; }
+    #banner button { background: #1c1200; color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; font-size: 1rem; font-weight: bold; cursor: pointer; min-height: 44px; }
+    @keyframes pulsa { 50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, .3); } }
+    #errore { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; background: #7f1d1d; padding: 12px 18px; border-radius: 10px; font-weight: bold; }
+    .order-card.nuovo { border: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(245, 158, 11, .2); }
+    .nuovo-tag { background: var(--accent); color: #1c1200; font-size: .72rem; padding: 2px 7px; border-radius: 6px; vertical-align: middle; }
+    .due { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+    .btn-evadi { font-size: .95rem; font-weight: bold; min-height: 44px; }
+    .btn-ok { background: #047857; }
+    .btn-no { background: #7f1d1d; }
+    .btn-visto { background: var(--accent); color: #1c1200; }
+    .btn-salda { background: #047857; }
+    .btn-salda:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-suono { min-height: 44px; }
+    .btn-suono.spento { background: #7f1d1d; }
+    .conto-ordine { display: block; margin-bottom: 12px; cursor: pointer; }
+    .conto-ordine.escluso .conto-item { text-decoration: line-through; opacity: .6; }
+    .conto-testa { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--text-muted); font-size: .9rem; }
+    .conto-testa input { width: 20px; height: 20px; flex: none; }
+    .avviso-ordine { color: #fbbf24; font-size: .88rem; font-weight: 600; margin: 4px 0; }
+    .conto-avviso { color: #fbbf24; margin-top: 10px; font-size: .9rem; }
+    .cassa-box { top: 90px; }
+    header { flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 1024px) { .cassa-box { position: static; } }
+    @media (prefers-reduced-motion: reduce) { #banner { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍕 Pizzeria Alchimia - Dashboard Cucina</h1>
+    <div class="header-actions">
+      <button class="btn-suono" id="btnSuono" type="button">🔕 Attiva suono nuovi ordini</button>
+      <span class="status-badge" id="statusBadge" role="status">🟡 Connessione in corso…</span>
+    </div>
+  </header>
+
+  <form class="accesso" id="accesso" hidden>
+    <h2>🔒 Accesso cucina</h2>
+    <label for="accPass">Password</label>
+    <input type="password" id="accPass" autocomplete="current-password" required>
+    <p class="acc-err" id="accErr" role="alert"></p>
+    <button class="btn-salda" id="accBtn" type="submit">Entra</button>
+  </form>
+
+  <div id="dashboard" hidden>
+  <div id="banner" role="alert" hidden><span id="bannerTesto"></span><button type="button" id="btnTuttiVisti">👀 Visto</button></div>
+  <div class="main-container">
+    
+    <div>
+      <div class="kitchen-columns">
+        <div>
+          <div class="column-title title-tavoli">🍽️ Ordini Tavoli (Sala)</div>
+          <div id="listaOrdiniTavoli"></div>
+        </div>
+        <div>
+          <div class="column-title title-asporto">📦 Asporto / Domicilio</div>
+          <div id="listaOrdiniAsporto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cassa-box">
+      <h2>💶 Cassa & Conto Tavoli</h2>
+      <label class="cassa-label" for="cassaSelectTavolo">Seleziona Tavolo per il Conto:</label>
+      <select class="select-tavolo" id="cassaSelectTavolo">
+        <option value="">-- Scegli Tavolo --</option>
+      </select>
+
+      <div class="conto-summary" id="contoSummary">
+        <p class="conto-vuoto">Seleziona un tavolo per vedere il riepilogo del conto.</p>
+      </div>
+
+      <button class="btn-salda" id="btnSalda" type="button">CHIUDI & SALDA CONTO</button>
+    </div>
+
+  </div>
+  </div>
+  <div id="errore" role="alert" hidden></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="dati.js"></script>
+  <script src="cucina.js"></script>
+</body>
+</html>
