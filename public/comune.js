@@ -162,9 +162,16 @@ function feedbackAggiunta(el) {
 let toastT;
 function toast(msg, tipo) {
   const t = $('toast');
+  const chiama = /chiamaci/i.test(msg); // se invita a chiamare, mostra il numero da toccare
   t.textContent = msg; t.className = 'show ' + (tipo || '');
-  clearTimeout(toastT); toastT = setTimeout(() => t.className = '', tipo === 'err' ? 5000 : 3200);
+  if (chiama) t.insertAdjacentHTML('beforeend', ' ' + LINK_TELEFONO);
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = '', chiama ? 10000 : tipo === 'err' ? 5000 : 3200);
 }
+
+// ================= CONTATTI (si cambiano in dati.js) =================
+const LINK_TELEFONO = `<a class="tel" href="tel:${DATI.TELEFONO.replace(/[^\d+]/g, '')}">${esc(DATI.TELEFONO)}</a>`;
+$('contatti').innerHTML = `<p>📞 ${LINK_TELEFONO}</p><p>📍 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Pizzeria Alchimia, ' + DATI.INDIRIZZO)}" target="_blank" rel="noopener">${esc(DATI.INDIRIZZO)}</a></p>`;
+$('confTel').innerHTML = LINK_TELEFONO;
 
 // ================= INVIO ORDINE =================
 let invioInCorso = false, ordiniChiusi = false, testoChiuso = 'ORDINI CHIUSI';

@@ -217,6 +217,10 @@
     .pay-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 12px; }
 
     footer { text-align: center; color: #a8917f; font-size: .78rem; padding: 34px 0 10px; }
+    #contatti { margin-bottom: 10px; font-size: .9rem; }
+    #contatti a, .tel { color: var(--orange-2); display: inline-block; padding: 10px 4px; }
+    .tel { font-weight: 600; white-space: nowrap; }
+    #toast .tel, .conf-keep .tel { padding: 4px; }
 
     #cart-bar {
       position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60;
@@ -363,7 +367,7 @@
       <p class="conn-note" id="connNote" role="status"></p>
     </section>
 
-    <footer>Pizzeria Alchimia 3.0 · Elementi in evoluzione</footer>
+    <footer><div id="contatti"></div>Pizzeria Alchimia 3.0 · Elementi in evoluzione</footer>
   </div>
 
   <div id="cart-bar" role="region" aria-label="Riepilogo ordine">
@@ -383,7 +387,7 @@
       <ul class="cart-list" id="confList"></ul>
       <div class="cart-total"><span>Totale</span><strong id="confTot"></strong></div>
       <div class="conf-info" id="confInfo"></div>
-      <p class="conf-keep">Tieni questa schermata: il numero ordine serve se ci chiami.</p>
+      <p class="conf-keep">Tieni questa schermata: il numero ordine serve se ci chiami al <span id="confTel"></span>.</p>
       <button class="btn btn-primary" type="button" id="confClose">Ho capito</button>
     </div>
   </div>
