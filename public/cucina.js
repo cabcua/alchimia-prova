@@ -173,7 +173,7 @@ function cardOrdine(o) {
     : `${o.servizio === 'Domicilio' ? '🛵 DOMICILIO' : '📦 ASPORTO'} – ${esc(c.nome)}`;
   const cliente = tavolo ? '' : `<div class="order-client">
       <div>📞 <a href="tel:${esc(c.telefono)}">${esc(c.telefono)}</a></div>
-      ${o.servizio === 'Domicilio' ? `<div>📍 ${esc(c.indirizzo)}</div>` : ''}
+      ${o.servizio === 'Domicilio' ? `<div>📍 ${esc(c.indirizzo)}, ${esc(DATI.ZONA_CONSEGNA)}</div>` : ''}
       <div>💶 <strong>€ ${soldi(o.totale)}</strong> · ${esc(o.pagamento)}</div>
     </div>`;
   return `<article class="order-card ${tavolo ? 'tavolo-card' : 'asporto-card'}${o.visto ? '' : ' nuovo'}">

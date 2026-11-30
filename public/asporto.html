@@ -195,7 +195,7 @@
     .time-chip.on { background: var(--orange); color: #2a1408; border-color: var(--orange); }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #groupIndirizzo { overflow: hidden; transition: max-height .4s ease, opacity .3s; max-height: 0; opacity: 0; }
-    #groupIndirizzo.open { max-height: 200px; opacity: 1; }
+    #groupIndirizzo.open { max-height: 300px; opacity: 1; }
 
 
     .field.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(255, 123, 107, .2); }
@@ -345,7 +345,7 @@
             <span class="dot" aria-hidden="true"></span>
             <span class="ico" aria-hidden="true">🛵</span>
             <span class="choice-title">Domicilio</span>
-            <span class="choice-desc">Te la portiamo a casa</span>
+            <span class="choice-desc" id="zonaDesc">Te la portiamo a casa</span>
           </label>
         </div>
       </div>
@@ -366,7 +366,8 @@
       <div id="groupIndirizzo">
         <div class="form-group">
           <label class="form-label" for="custAddress">Indirizzo e numero civico <span class="req" aria-hidden="true">*</span></label>
-          <input class="field" type="text" id="custAddress" placeholder="Via Roma 1, citofono Rossi" autocomplete="street-address" maxlength="120" aria-describedby="custAddressErr">
+          <input class="field" type="text" id="custAddress" placeholder="Via Roma 1, citofono Rossi" autocomplete="street-address" maxlength="120" aria-describedby="zonaNota custAddressErr">
+          <p class="choice-desc" id="zonaNota"></p>
           <p class="field-err" id="custAddressErr"></p>
         </div>
       </div>
@@ -420,6 +421,8 @@
   <script src="comune.js"></script>
   <script>
     // ================= RITIRO O CONSEGNA =================
+    $('zonaDesc').textContent = 'Solo a ' + DATI.ZONA_CONSEGNA;
+    $('zonaNota').textContent = `🛵 Consegniamo solo a ${DATI.ZONA_CONSEGNA}.`;
     const servizioScelto = () => document.querySelector('input[name="tipoServizio"]:checked').value;
 
     function gestisciServizio() {
@@ -530,7 +533,7 @@
       }, (o, avviso) => {
         $('custNotes').value = ''; $('custTime').value = ''; preparaOrari();
         const info = o.servizio === 'Domicilio'
-          ? `<p>🛵 <b>Consegna verso le ${esc(o.ora)}</b></p><p>📍 ${esc(o.cliente.indirizzo)}</p><p>💶 Paghi alla consegna.</p>`
+          ? `<p>🛵 <b>Consegna verso le ${esc(o.ora)}</b></p><p>📍 ${esc(o.cliente.indirizzo)}, ${esc(DATI.ZONA_CONSEGNA)}</p><p>💶 Paghi alla consegna.</p>`
           : `<p>📦 <b>Ritiro in pizzeria alle ${esc(o.ora)}</b></p><p>💶 Paghi al ritiro.</p>`;
         mostraConferma(o, avviso + info + `<p>📞 Se serve ti chiamiamo al ${esc(o.cliente.telefono)}.</p>`);
       });

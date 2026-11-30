@@ -17,6 +17,7 @@
   const NUM_TAVOLI = 8;
   const TELEFONO = '+39 328 692 0810';
   const INDIRIZZO = 'Corso Nazionale 187, 72015 Pezze di Greco (BR)';
+  const ZONA_CONSEGNA = 'Pezze di Greco'; // dove consegniamo
   const MAX_PIZZE = 30;
   // Limiti contro gli ordini finti
   const MAX_ORDINI_TELEFONO = 2;      // ordini ancora aperti con lo stesso numero
@@ -114,6 +115,6 @@
   }
   const tavoloValido = n => Number.isInteger(n) && n >= 1 && n <= NUM_TAVOLI;
 
-  return { MENU, PIZZE, TELEFONO, INDIRIZZO, NUM_TAVOLI, MAX_PIZZE, MAX_PIZZE_FASCIA, MAX_ORDINI_TELEFONO, MAX_ORDINI_COLLEGAMENTO, MAX_PIZZE_COLLEGAMENTO, MAX_ORDINI_TAVOLO, MAX_PIZZE_TAVOLO, PIZZE_TAVOLO_SOSPETTE,
+  return { MENU, PIZZE, TELEFONO, INDIRIZZO, ZONA_CONSEGNA, NUM_TAVOLI, MAX_PIZZE, MAX_PIZZE_FASCIA, MAX_ORDINI_TELEFONO, MAX_ORDINI_COLLEGAMENTO, MAX_PIZZE_COLLEGAMENTO, MAX_ORDINI_TAVOLO, MAX_PIZZE_TAVOLO, PIZZE_TAVOLO_SOSPETTE,
     adessoInItalia, giornoInItalia, serata, orariDisponibili, statoTavoli, telefonoPulito, telefonoBase, telefonoValido, tavoloValido };
 });
