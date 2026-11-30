@@ -228,7 +228,9 @@ function aggiornaCucina() {
   io.emit('fasce', prenotate());
 }
 cucina.on('connection', socket => {
-  socket.emit('accesso', { token });
+  // I codici dei tavoli li vede solo chi è entrato con la password
+  const tavoli = SEGRETO_TAVOLI.length < 16 ? [] : Array.from({ length: DATI.NUM_TAVOLI }, (_, i) => ({ tavolo: i + 1, codice: codiceTavolo(SEGRETO_TAVOLI, i + 1) }));
+  socket.emit('accesso', { token, tavoli });
   socket.emit('ordini', attivi()); // a ogni (ri)connessione arriva solo ciò che è ancora aperto
   const azione = (nome, cambia) => socket.on(nome, (numeri, rispondi) => {
     const fine = typeof rispondi === 'function' ? rispondi : () => {};

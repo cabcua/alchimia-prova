@@ -102,6 +102,21 @@
     header { flex-wrap: wrap; gap: 12px; }
     @media (max-width: 1024px) { .cassa-box { position: static; } }
     @media (prefers-reduced-motion: reduce) { #banner { animation: none; } }
+    .qr-box { margin-top: 20px; background: var(--card-bg); border-radius: 12px; padding: 16px; border: 1px solid #334155; }
+    .qr-box summary { cursor: pointer; font-weight: bold; font-size: 1.1rem; min-height: 44px; display: flex; align-items: center; }
+    .qr-info { color: var(--text-muted); font-size: .9rem; margin-bottom: 12px; }
+    .qr-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-top: 14px; }
+    .qr-carta { background: #fff; color: #000; border-radius: 10px; padding: 12px; text-align: center; break-inside: avoid; }
+    .qr-carta svg { width: 100%; height: auto; display: block; }
+    .qr-carta a { color: #1d4ed8; font-size: .8rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      body > *:not(.qr-box) { display: none !important; }
+      .qr-box { border: 0; background: #fff; margin: 0; }
+      .qr-box summary, .qr-info, #btnStampaQr, .qr-carta a { display: none; }
+      .qr-griglia { grid-template-columns: 1fr 1fr; gap: 10mm; }
+      .qr-carta { border: 1px solid #999; }
+    }
   </style>
 </head>
 <body>
@@ -157,8 +172,16 @@
   </div>
   <div id="errore" role="alert" hidden></div>
 
+  <details class="qr-box" id="qrBox" hidden>
+    <summary>📱 QR dei tavoli</summary>
+    <p class="qr-info">Stampali e mettine uno su ogni tavolo. Non pubblicarli online: chi ha il QR può ordinare per quel tavolo.</p>
+    <button class="btn-salda" id="btnStampaQr" type="button">🖨️ Stampa i QR</button>
+    <div class="qr-griglia" id="qrGriglia"></div>
+  </details>
+
   <script src="/socket.io/socket.io.js"></script>
   <script src="dati.js"></script>
+  <script src="vendor/qrcode.js"></script>
   <script src="cucina.js"></script>
 </body>
 </html>

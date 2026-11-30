@@ -21,6 +21,7 @@ function mostraAccesso(errore) {
   $('accesso').hidden = false;
   $('dashboard').hidden = true;
   $('accErr').textContent = errore || '';
+  $('qrBox').hidden = true; $('qrGriglia').innerHTML = '';
   $('accBtn').disabled = false;
   disegna();
   $('accPass').focus();
@@ -42,6 +43,7 @@ socket.on('accesso', d => {
   $('accBtn').disabled = false;
   $('accesso').hidden = true;
   $('dashboard').hidden = false;
+  disegnaQr(d.tavoli || []);
 });
 socket.on('connect', () => statoBadge('🟢 Connesso', 'ok'));
 socket.on('disconnect', motivo => {
@@ -264,6 +266,19 @@ document.addEventListener('click', e => {
   if (b.dataset.azione === 'annulla' && !confirm(`Eliminare l'ordine ${o.numero} (${nomeOrdine(o)})? Sparisce da tutti gli schermi${o.servizio === 'Tavolo' ? ' e dal conto' : ''}.`)) return;
   invia(b.dataset.azione, [o.numero]);
 });
+
+// ---------- QR dei tavoli ----------
+function disegnaQr(tavoli) {
+  $('qrBox').hidden = !tavoli.length;
+  $('qrGriglia').innerHTML = tavoli.map(t => {
+    const indirizzo = `${location.origin}/menu.html?tavolo=${Number(t.tavolo)}&c=${encodeURIComponent(t.codice)}`;
+    const qr = qrcode(0, 'M');
+    qr.addData(indirizzo);
+    qr.make();
+    return `<div class="qr-carta"><strong>Tavolo ${Number(t.tavolo)}</strong>${qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true })}<a href="${esc(indirizzo)}" target="_blank" rel="noopener">Apri per provare</a></div>`;
+  }).join('');
+}
+$('btnStampaQr').addEventListener('click', () => window.print());
 
 // ---------- avvio ----------
 disegna();
